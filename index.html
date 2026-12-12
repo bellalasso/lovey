@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>9 años</title>
+  <meta name="description" content="Nueve hoyos, una historia.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#d8e9f2">
+
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="on-cover">
+
+  <!-- Símbolos reutilizables: la pelota y la nube -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="ballShade" cx="34%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".62" stop-color="#f3f6f5"/>
+        <stop offset="1" stop-color="#c6d0d0"/>
+      </radialGradient>
+      <pattern id="dimples" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <circle cx="3.2" cy="3.2" r="1.7" fill="#aebaba" opacity=".5"/>
+        <circle cx="9.7" cy="9.7" r="1.7" fill="#aebaba" opacity=".5"/>
+      </pattern>
+      <clipPath id="ballClip"><circle cx="50" cy="50" r="48"/></clipPath>
+    </defs>
+    <symbol id="ball" viewBox="0 0 100 100">
+      <g clip-path="url(#ballClip)">
+        <circle cx="50" cy="50" r="48" fill="url(#ballShade)"/>
+        <rect width="100" height="100" fill="url(#dimples)"/>
+        <!-- La marca de la pelota: un corazoncito (cámbialo por lo que quieras) -->
+        <path d="M50 66 C35 55 32 45 39 40 C44 36.500 49 39.500 50 44 C51 39.500 56 36.500 61 40 C68 45 65 55 50 66Z" fill="#e8837c"/>
+      </g>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#b4c0c0" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 200 90">
+      <g fill="#fff">
+        <circle cx="62" cy="56" r="26"/>
+        <circle cx="98" cy="42" r="36"/>
+        <circle cx="140" cy="56" r="28"/>
+        <rect x="40" y="56" width="124" height="28" rx="14"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Nubes de fondo (guiño a Toy Story) -->
+  <div class="sky" aria-hidden="true">
+    <svg class="cloud c1" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+    <svg class="cloud c2" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+    <svg class="cloud c3" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+    <svg class="cloud c4" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Marcador arriba: en qué hoyo vamos -->
+  <div class="hud" aria-hidden="true">
+    <span class="hud-dots"></span>
+    <span class="hud-text"><b class="hud-hole">hoyo 1</b> <span class="hud-year">2017</span></span>
+  </div>
+
+  <!-- Riel a la izquierda: la pelota avanza mientras bajas -->
+  <div class="rail" aria-hidden="true">
+    <div class="rail-line">
+      <i class="rail-fill"></i>
+      <svg class="rail-ball" viewBox="0 0 100 100"><use href="#ball"/></svg>
+    </div>
+  </div>
+
+  <main id="top">
+    <header class="cover" id="cover">
+      <div class="cover-inner">
+        <p class="cover-date">desde el 25 de diciembre de 2017</p>
+        <h1 class="cover-title" aria-label="9 años">
+          <span class="nine" aria-hidden="true">9</span>
+          <span class="anos" aria-hidden="true">años</span>
+        </h1>
+        <svg class="cover-ball" viewBox="0 0 100 100" aria-hidden="true"><use href="#ball"/></svg>
+        <p class="cover-sub">nueve hoyos, una historia</p>
+      </div>
+      <p class="cover-hint" aria-hidden="true"><span>desliza</span><i></i></p>
+    </header>
+
+    <div id="holes"></div>
+    <section class="finale" id="finale"></section>
+  </main>
+
+  <noscript>
+    <p style="position:relative;z-index:30;padding:2rem;text-align:center;font-family:sans-serif">
+      Esta página necesita JavaScript para contar su historia.
+    </p>
+  </noscript>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
